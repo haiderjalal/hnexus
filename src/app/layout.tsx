@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import type { ReactElement, ReactNode } from "react";
 
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/seo/site";
 
 import "./globals.css";
@@ -40,6 +38,7 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
+/** Document shell only. Storefront and admin layouts add their own chrome. */
 export default function RootLayout({
   children,
 }: RootLayoutProps): ReactElement {
@@ -48,13 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

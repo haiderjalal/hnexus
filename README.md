@@ -7,6 +7,7 @@ Premium multi-category storefront for **Electronics**, **Home Décor**, and **Ki
 - [`CLAUDE.md`](CLAUDE.md) — engineering instructions for this project
 - [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) — decisions, milestones, and verification log
 - [`docs/BRAND.md`](docs/BRAND.md) — logo, colour, and type system
+- [`docs/ADMIN.md`](docs/ADMIN.md) — admin panel setup, access model, and limits
 - [`docs/PRD.md`](docs/PRD.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DATABASE.md`](docs/DATABASE.md), [`docs/UI_UX.md`](docs/UI_UX.md), [`docs/SECURITY_PERFORMANCE.md`](docs/SECURITY_PERFORMANCE.md), [`docs/TASKS.md`](docs/TASKS.md)
 
 ## Requirements
@@ -53,9 +54,10 @@ Business logic will live in `src/features` and `src/services` from Milestone 1 o
 - Brand: logo mark, favicon, colour and type tokens
 - Shell: header with department navigation, mobile disclosure menu, footer
 - Home page and department routes; `/shop` and department pages show an honest "catalogue is being prepared" state until the catalogue is published
+- Admin panel at `/admin`: sign-in, dashboard, departments, products, photos, variants, inventory, orders, customers (see `docs/ADMIN.md`)
 - Security headers and baseline Content Security Policy (`next.config.ts`)
 
-Not yet built: database, authentication, catalogue, cart, checkout, admin. See the plan for the order.
+Not yet built: storefront product pages, cart, checkout, customer accounts. See the plan for the order.
 
 ## Quality gates
 
