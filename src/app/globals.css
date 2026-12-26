@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+ * hnexus design tokens. Components reference these utilities
+ * (bg-paper, text-ink, border-line, ...) rather than hard-coded colours.
+ * See docs/BRAND.md for usage rules.
+ */
+@theme {
+  --color-paper: #f3efe7;
+  --color-surface: #fbf9f5;
+  --color-ink: #17150f;
+  --color-ink-soft: #5a5548;
+  --color-line: #d9d2c3;
+  --color-ember: #b5421b;
+  --color-ember-deep: #8e3114;
+  --color-clay: #e3d3bc;
+  --color-sage: #d5ddcf;
+  --color-slate: #cbd3d8;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+}
+
+/* Respect users who prefer reduced motion: shorten all transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
